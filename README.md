@@ -1,22 +1,21 @@
 # 生物信息学论文精读与汇报工作流
 # Bioinformatics Paper Reading and Presentation Workflow
 
-![Status](https://img.shields.io/badge/status-active-2f81f7)
-![Scope](https://img.shields.io/badge/scope-methodological%20audit-8957e5)
-![Language](https://img.shields.io/badge/docs-bilingual-d8aa56)
-![License](https://img.shields.io/badge/license-MIT-3fb950)
+同一份测试集，按记录算 A 赢，按来源组算 B 赢。读到“性能更好”时，我通常先问：测试时留出了谁，算分时又给了谁更多权重？[用 14 条预测自己算一遍](examples/scoring-units.md)。
 
-这是一个面向生物信息学学习、科研讨论和组会汇报的可复用工作流。它把论文阅读拆分为研究问题、数据、方法、证据、局限、复现性与项目启发，并明确区分作者结论、实验事实和读者推断。
+On the same test set, A wins by record and B wins by group. When a paper reports a gain, I first ask who was held out and who carried the most weight in the score. [Try it with 14 predictions](examples/scoring-units.md).
 
-This is a reusable workflow for bioinformatics study, research discussion, and journal-club presentation. It separates paper reading into research questions, data, methods, evidence, limitations, reproducibility, and project implications while distinguishing author claims, observed results, and reader inference.
+做组会时，先选一张支撑主要结论的图，用[证据台账](templates/measurement-evidence.csv)记下比较对象、数据来源和结果，再把作者的解释和自己的推断分开写。
 
-> **一分钟使用方法：** 填写报告模板，依次运行定位、逐图分析和批判性审计提示词，最后完成数据泄漏、基线公平性、复现准备与复现性清单。
->
-> **One-minute workflow:** Fill in the report template, run the orientation, figure-analysis, and critical-audit prompts in order, then complete the leakage, baseline-fairness, reproduction-readiness, and reproducibility checklists.
+For a journal club, start with one figure behind the central claim. Use the [evidence ledger](templates/measurement-evidence.csv) to record the comparison, data source and result. Keep the authors’ explanation separate from your own inference.
 
 [报告模板](templates/) · [分析提示词](prompts/) · [审计清单](checklists/) · [复现前检查](checklists/reproduction-readiness.md) · [示例](examples/) · [个人主页](https://garry-tang-274.github.io)
 
 [Report templates](templates/) · [Analysis prompts](prompts/) · [Audit checklists](checklists/) · [Reproduction readiness](checklists/reproduction-readiness.md) · [Examples](examples/) · [Portfolio](https://garry-tang-274.github.io)
+
+[读页 · 交互示例](https://garry-tang-274.github.io/paper-reading-kit/#experiment)：挪动拦截阈值，比较准确率相同时漏掉了几封垃圾邮件。
+
+[Interactive note in Chinese](https://garry-tang-274.github.io/paper-reading-kit/#experiment): move a spam filter’s threshold and compare two settings with the same accuracy but different recall.
 
 ## 核心原则
 ## Core Principles
