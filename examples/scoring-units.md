@@ -29,6 +29,32 @@ Run at the repository root with Python 3, no packages required. Each cell shows 
 
 **Draw a group uniformly, then a record within it.** A scores (7/8 + 1/2 + 1/2 + 0)/4 = 15/32 and B scores (1/2 + 1/2 + 1/2 + 1)/4 = 5/8. B leads by **15.625 percentage points**. The two records in G4 now have the same combined weight as all of G1.
 
+## 排名靠哪一组撑着？ / Which group tips the balance?
+
+```sh
+python examples/score_units.py --sensitivity
+```
+
+固定每条预测，每次只从计分中移除一个组。下表是 A 减 B 的准确率差，单位为百分点。正值表示 A 领先。
+
+Hold the predictions fixed and omit one group at a time from scoring. Each entry is A’s accuracy minus B’s, in percentage points. Positive values favour A.
+
+| 略去 / Omitted | 逐行 / By row | 组间等权 / By group |
+| --- | ---: | ---: |
+| 无 / None | +7.143 | −15.625 |
+| G1 | −33.333 | −33.333 |
+| G2 | +8.333 | −20.833 |
+| G3 | +8.333 | −20.833 |
+| G4 | +25.000 | +12.500 |
+
+去掉 G1，A 逐行计分的优势就消失了。去掉 G4，B 组间等权的优势也消失了。结果对这两个来源很敏感，报告时应保留完整结果和分组表，不能挑一行当结论。
+
+Without G1, A loses its lead by row. Without G4, B loses its lead by group. Report the full comparison and group breakdown together rather than selecting a favourable row.
+
+这里只是重算测试分数，既没有重新训练，也没有估计置信区间。
+
+This is a sensitivity check on test scores. It involves no retraining and provides no confidence interval.
+
 ## 读论文时要追问什么？ / What to ask of a paper
 
 先问目标是随机一条记录，还是随机一个来源。再分别核对 **划分单位** 和 **评分单位**：即便测试组从未参与训练，逐行计分仍会让大组影响更大。反过来，组间等权也无法消除训练集和测试集共享来源造成的泄漏。

@@ -13,9 +13,9 @@ For a journal club, start with one figure behind the central claim. Use the [evi
 
 [Report templates](templates/) · [Analysis prompts](prompts/) · [Audit checklists](checklists/) · [Reproduction readiness](checklists/reproduction-readiness.md) · [Examples](examples/) · [Portfolio](https://garry-tang-274.github.io)
 
-[读页 · 交互示例](https://garry-tang-274.github.io/paper-reading-kit/#experiment)：挪动拦截阈值，比较准确率相同时漏掉了几封垃圾邮件。
+**如果去掉一个来源，结论还成立吗？** 在仓库根目录运行 `python examples/score_units.py --sensitivity`。脚本每次略去一组，报告剩下的预测中 A 比 B 高或低多少个百分点。
 
-[Interactive note in Chinese](https://garry-tang-274.github.io/paper-reading-kit/#experiment): move a spam filter’s threshold and compare two settings with the same accuracy but different recall.
+**Would the result survive the loss of one source?** Run `python examples/score_units.py --sensitivity` from the repository root. The script omits one group at a time and reports the difference in accuracy between A and B in percentage points.
 
 ## 核心原则
 ## Core Principles
